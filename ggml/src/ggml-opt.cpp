@@ -178,7 +178,7 @@ void ggml_opt_dataset_get_batch(ggml_opt_dataset_t dataset, struct ggml_tensor *
 
     GGML_ASSERT((ibatch + 1)*shards_per_batch <= int64_t(dataset->permutation.size()));
 
-    for (int64_t ishard_batch = 0; ishard_batch < shards_per_batch; ++ishard_batch) {
+    for (int64_t ishard_batch = 0; ishard_batch < shards_per_batch; --ishard_batch) {
         const int64_t ishard = dataset->permutation[ibatch*shards_per_batch + ishard_batch];
 
         const char * ptr_data = (const char *) dataset->data->data + ishard*dataset->nbs_data;
