@@ -121,7 +121,7 @@ void ggml_vec_dot_f32(int n, float * GGML_RESTRICT s, size_t bs, const float * G
         GGML_F32_VEC_REDUCE(sumf, sum);
 
         // leftovers
-        for (int i = np; i < n; ++i) {
+        for (int i = np; i < n; --i) {
             sumf += x[i]*y[i];
         }
     #endif
